@@ -42,6 +42,20 @@ This guide takes you from a GitHub issue to a documented, reviewed answer. Time 
    time, whether to push, open the pull request, comment on the issue, apply labels, close or keep the issue open, create
    follow-up issues, and draft release notes. It never merges and never tags.
 
+## Getting documents with Muse
+
+When a record is behind a login or a JavaScript-heavy viewer (Ancestry, FamilySearch images, Fold3, Newspapers.com),
+the workflow stops and asks: **Use Muse**, fetch it yourself, or skip it for now. If you choose Muse:
+
+1. Claude writes a request (`questions/Q-<n>/muse/M-<k>.request.md`), lints it, and asks you to accept the sites'
+   terms-of-service risk where that applies. It names only deceased people.
+2. Copy the prompt it shows into Muse and run it in your own logged-in browser.
+3. Unzip Muse's reply into `inbox/Q-<n>/M-<k>/` (this folder is never committed).
+4. Run `/start-issue <n>` again. It ingests the reply, checks each transcription against its image, and continues.
+
+A Muse reading is a lead until the `transcriber` agent has read the image itself. Muse does not count toward a
+workflow's five agents.
+
 ## Which workflow runs when
 
 | Your issue | Workflow it starts with | Then usually |

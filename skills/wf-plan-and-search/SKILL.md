@@ -25,10 +25,36 @@ Input: issue number `<n>`; the research repo and branch `q/<n>-<slug>` from `sta
    skill applies (`era-modern`, `era-early-modern`, `era-medieval`, `era-ancient`).
 2. After stage 1, show the plan in chat and ask with `AskUserQuestion` (suggested answers plus Other) whether to
    change hypotheses or record groups before searching.
-3. For a login-walled source, write a Muse request with `muse-prompt` or use `browser-retrieval`; do not send,
-   sign in, solve a CAPTCHA, or pay. For a paid order, interlibrary loan, or visit, log it `needs remote request`
-   and draft a `record-retrieval` issue for the user to approve.
+3. For a login-walled or JavaScript-heavy source, run the Muse check below (or `browser-retrieval` if the user prefers
+   Claude's own browser pane); do not sign in, solve a CAPTCHA, or pay. For a paid order, interlibrary loan, or visit,
+   log it `needs remote request` and draft a `record-retrieval` issue for the user to approve.
 4. Run `python3 tools/pipeline_check.py . Q-<n> --through 2` in the research repo when the script exists, and include its output.
+
+## Muse check (browser agent)
+
+Muse is the user's own browser agent, not one of the workflow's agents. Use it when a needed record or image is behind
+a login, a locked viewer, or a JavaScript-heavy page (Ancestry, FamilySearch images, Fold3, Newspapers.com, restricted
+catalog items). Do not use it for what a plain search or fetch reaches, or for DNA pages.
+
+When a stage finds such a record, stop and ask with `AskUserQuestion`:
+
+- **Use Muse (Recommended):** you write the request; the user runs it.
+- **I will fetch it myself:** the user supplies the image or text; continue from the file.
+- **Skip it for now:** log the entry `needs remote request` and continue with what exists.
+- Other (the user's own instruction).
+
+If the user chooses Muse, follow skill `muse-prompt` Part A: pin the target from `plan.md`, `log.md`, and `sources/`;
+name only deceased people; get the terms-of-service consent it requires and record `terms_risk_accepted: true`; fill
+the template; save `questions/Q-<n>/muse/M-<k>.request.md`; run its linter. Then show the user:
+
+1. the exact prompt to paste into Muse (print the file's contents in a code block),
+2. where to put the reply: unzip it into `inbox/Q-<n>/M-<k>/` (that folder is not committed),
+3. how to resume: run `/start-issue <n>` again.
+
+Then set this workflow to **waiting** (hard stop; do other possible work first, but do not continue the stage that
+needs the record). On resume, ingest the reply with `muse-prompt` Part B, check every transcription against its image,
+and mark any source you could not check "Unverified Muse transcription". A Muse reading is a lead until the
+`transcriber` has read the image itself. Never sign in, solve a CAPTCHA, or pay for the user.
 
 ## Gate report
 
@@ -38,7 +64,8 @@ where an original exists, FAN members were not followed, or a parent or later ju
 
 ## Suggest next
 
-- A record found only as an index or a login-walled image -> `wf-retrieve-record`.
+- A record found only as an index or a login-walled image -> `wf-retrieve-record` (it will offer Muse).
+- A Muse request is waiting -> stop; the user runs it, then `/start-issue <n>` resumes.
 - Two or more people of the name in the hits -> `wf-same-name-identity`.
 - DNA data supplied -> `wf-dna-evidence`.
 - Search exhaustive -> `wf-analyze-and-prove`.

@@ -12,6 +12,13 @@ Each workflow uses at most five agents. Pick by the issue's labels, its question
 | `wf-document-and-publish` | Always last; the question is resolved or stalled | report-writer, ethics-reviewer, repo-maintainer, repo-clerk | report, ethics pass, documented and tagged repo, drafted outward actions | follow-up issues, or done |
 | `wf-repo-upkeep` | The issue is about the repository itself (docs, labels, templates, release) with no research question | repo-maintainer, repo-clerk | a clean audit and drafted outward actions | done |
 
+## Muse (the user's browser agent)
+
+Muse is not an agent in a workflow and does not count toward the limit of five. `wf-plan-and-search` and
+`wf-retrieve-record` offer it whenever a record is behind a login or a JavaScript-heavy viewer: you write the linted
+request (`muse-prompt`), the user runs it in Muse, unzips the reply into `inbox/Q-<n>/M-<k>/`, and runs
+`/start-issue <n>` to resume at ingest.
+
 ## Choosing
 
 1. No `plan.md` -> `wf-plan-and-search`, unless the issue is a single record pull (then `wf-retrieve-record`, which

@@ -90,7 +90,8 @@ Start a new Claude Code session afterwards. Existing agent files with the same n
 1. Check out the issue's branch in your research repository: `git checkout q/<n>-<slug>`.
 2. Start Claude Code there and run `/start-issue` (or `/start-issue <n>`).
 3. Paste the `/rename #<n> - <title>` line it prints, read the plan, and answer its questions (suggested answers, or Other).
-4. Run the workflow it recommends. After each one you get a gate report and a suggested next workflow.
+4. Run the workflow it recommends. When a record is behind a login, it offers to write a Muse prompt for you to run in
+   your browser agent; you return the reply and run `/start-issue` again to resume. After each one you get a gate report and a suggested next workflow.
 5. `wf-document-and-publish` runs last: report, privacy and ethics check, documentation, then your yes or no on each push,
    pull request, comment, label, close, and follow-up issue. Nothing is merged for you.
 

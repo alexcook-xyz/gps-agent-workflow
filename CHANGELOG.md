@@ -6,6 +6,7 @@ and versions follow [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- Muse check in `wf-plan-and-search` and `wf-retrieve-record`: for a login-walled or JavaScript-heavy record the workflow asks whether to use Muse, writes the linted request with `muse-prompt`, stops at a waiting state, and resumes at ingest when the user returns with the reply. `start-issue` resumes a waiting request.
 - `start-issue` skill: names the session `#<n> - <title>`, reads the issue, drafts a plan, asks with suggested answers, picks a workflow, runs it with gates, and suggests the next workflow after each.
 - Seven gated workflows of at most five agents each: `wf-plan-and-search`, `wf-retrieve-record`, `wf-same-name-identity`, `wf-dna-evidence`, `wf-analyze-and-prove`, `wf-document-and-publish`, `wf-repo-upkeep`.
 - `docs/usage.md`: step-by-step guide, an example run, outputs, rules, and troubleshooting.

@@ -87,21 +87,25 @@ Start a new Claude Code session afterwards. Existing agent files with the same n
 
 ## Use
 
-From inside a research repository (set up with the `research-repo-init` skill), ask Claude Code to run a question:
+1. Check out the issue's branch in your research repository: `git checkout q/<n>-<slug>`.
+2. Start Claude Code there and run `/start-issue` (or `/start-issue <n>`).
+3. Paste the `/rename #<n> - <title>` line it prints, read the plan, and answer its questions (suggested answers, or Other).
+4. Run the workflow it recommends. After each one you get a gate report and a suggested next workflow.
+5. `wf-document-and-publish` runs last: report, privacy and ethics check, documentation, then your yes or no on each push,
+   pull request, comment, label, close, and follow-up issue. Nothing is merged for you.
 
-```
-/research-pipeline 12
-```
+Full guide with an example and troubleshooting: [docs/usage.md](docs/usage.md). Which workflow fits which issue:
+[workflow catalog](skills/start-issue/references/workflow-catalog.md).
 
-or dispatch a single agent, for example: "Use the context-historian on Q-12: what did Kentucky law require for a
-groom under 21 to marry in 1934?"
+You can also dispatch a single agent: "Use the context-historian on Q-12: what did Kentucky law require for a groom
+under 21 to marry in 1934?"
 
 ## Repository layout
 
 ```
 agents/                one Markdown file per agent (frontmatter: name, description, model, effort, tools, skills)
 skills/                start-issue and the wf-* workflows (each: agents used, stages and gates, next steps)
-docs/                  workflow and standards crosswalk
+docs/                  usage guide, workflow stages, standards crosswalk
 scripts/check_agents.py     agent frontmatter and skill-reference checks (standard library; --self-test)
 scripts/check_workflows.py  workflow checks: five-agent limit, gates, catalog (--self-test)
 install.sh             user-level installer

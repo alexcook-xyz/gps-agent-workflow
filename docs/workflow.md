@@ -1,5 +1,31 @@
 # Workflow
 
+## Run it
+
+Check out the issue branch (`q/<n>-<slug>`) in your research repository and start Claude Code there:
+
+```
+/start-issue 1
+```
+
+`start-issue` names the session `#<n> - <issue title>`, reads the issue, drafts a plan, asks you questions with suggested
+answers (and Other), and runs the workflow that fits. After each workflow it reports the gates and suggests the next one.
+The last workflow, `wf-document-and-publish`, always runs.
+
+| Workflow | Agents (max 5) | Use when |
+|---|---|---|
+| `wf-plan-and-search` | research-planner, context-historian, records-searcher | new question or no plan |
+| `wf-retrieve-record` | records-searcher, transcriber, citation-auditor | a specific record is wanted |
+| `wf-same-name-identity` | fan-cluster-analyst, land-platter, context-historian, evidence-analyst | same-name or missing parentage |
+| `wf-dna-evidence` | dna-analyst, evidence-analyst, adversarial-reviewer | DNA bears on the question |
+| `wf-analyze-and-prove` | evidence-analyst, citation-auditor, adversarial-reviewer, context-historian | sources gathered, conclusion needed |
+| `wf-document-and-publish` | report-writer, ethics-reviewer, repo-maintainer, repo-clerk | always last |
+| `wf-repo-upkeep` | repo-maintainer, repo-clerk | the issue is about the repository |
+
+When to pick each, and what follows it: [workflow catalog](../skills/start-issue/references/workflow-catalog.md).
+
+## The full pipeline, stage by stage
+
 How the agents work together on one research question. A question is one GitHub issue and one folder,
 `questions/Q-<n>/`, in a research repository that follows the
 [conventions](https://github.com/alexcook-xyz/genealogy-agent-skills/blob/main/CONVENTIONS.md) of the skills repo.

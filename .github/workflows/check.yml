@@ -24,5 +24,9 @@ jobs:
         run: python3 scripts/check_agents.py --self-test
       - name: Check agents and skill references
         run: python3 scripts/check_agents.py --skills-repo skills-repo
+      - name: Check workflows (agent counts, gates, catalog)
+        run: |
+          python3 scripts/check_workflows.py --self-test
+          python3 scripts/check_workflows.py
       - name: Install script dry run
         run: bash install.sh --dry-run

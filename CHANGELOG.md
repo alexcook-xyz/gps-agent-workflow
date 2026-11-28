@@ -5,6 +5,11 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- `start-issue` skill: names the session `#<n> - <title>`, reads the issue, drafts a plan, asks with suggested answers, picks a workflow, runs it with gates, and suggests the next workflow after each.
+- Seven gated workflows of at most five agents each: `wf-plan-and-search`, `wf-retrieve-record`, `wf-same-name-identity`, `wf-dna-evidence`, `wf-analyze-and-prove`, `wf-document-and-publish`, `wf-repo-upkeep`.
+- `scripts/check_workflows.py` (agent limit, agent existence, gate sections, catalog coverage) with a self-test and CI step; `install.sh` now also links the skills.
+
 ## [0.1.0] - 2026-11-28
 
 ### Added

@@ -46,7 +46,12 @@ nothing leaves the workspace before a privacy and ethics check.
 | `repo-maintainer` | sonnet / medium | Document and maintain the GitHub repos; drafts every outward action | docs and community files |
 | `repo-clerk` | haiku / low | Mechanical validator and formatting fixes | as directed |
 
-## Workflow
+## Workflows
+
+Start from an issue: `/start-issue <n>`. It picks one of seven gated workflows, each using at most five agents, and
+suggests the next after every gate report. See [docs/workflow.md](docs/workflow.md).
+
+Across all workflows, one question moves through these stages:
 
 ```
 issue ─► research-planner ─► records-searcher ×N (+ dna-analyst) ─► transcriber
@@ -75,7 +80,7 @@ Requirements: [Claude Code](https://claude.com/claude-code), and the skills the 
 ```bash
 git clone https://github.com/alexcook-xyz/gps-agent-workflow.git
 cd gps-agent-workflow
-./install.sh            # links agents into ~/.claude/agents; --dry-run to preview, --uninstall to remove
+./install.sh            # links agents and workflow skills into ~/.claude; --dry-run to preview, --uninstall to remove
 ```
 
 Start a new Claude Code session afterwards. Existing agent files with the same name are never overwritten.
@@ -95,8 +100,10 @@ groom under 21 to marry in 1934?"
 
 ```
 agents/                one Markdown file per agent (frontmatter: name, description, model, effort, tools, skills)
+skills/                start-issue and the wf-* workflows (each: agents used, stages and gates, next steps)
 docs/                  workflow and standards crosswalk
-scripts/check_agents.py  frontmatter and skill-reference checks (standard library; --self-test)
+scripts/check_agents.py     agent frontmatter and skill-reference checks (standard library; --self-test)
+scripts/check_workflows.py  workflow checks: five-agent limit, gates, catalog (--self-test)
 install.sh             user-level installer
 ```
 

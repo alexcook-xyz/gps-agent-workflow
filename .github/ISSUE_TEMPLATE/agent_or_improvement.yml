@@ -1,0 +1,18 @@
+name: Agent or improvement
+description: Propose a new agent or a better method for an existing one.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: job
+    attributes:
+      label: The job, and which GPS element or standard it serves
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: Files it would read and the only files it would write
+  - type: textarea
+    id: risks
+    attributes:
+      label: Privacy, review, or approval rules it touches

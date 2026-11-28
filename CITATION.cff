@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use these agents in your research workflow, please cite them as below."
+type: software
+title: "GPS Agent Workflow"
+abstract: "A team of Claude Code subagents that carries out genealogical research to the Genealogical Proof Standard: planning, record searching, transcription, historical context, cluster and land analysis, evidence analysis, citation audit, adversarial review, reporting, an ethics gate, and repository maintenance."
+authors:
+  - name: "alexcook-xyz"
+repository-code: "https://github.com/alexcook-xyz/gps-agent-workflow"
+url: "https://github.com/alexcook-xyz/gps-agent-workflow"
+license: MIT
+version: "0.1.0"
+date-released: "2026-11-28"
+keywords:
+  - genealogy
+  - genealogical proof standard
+  - claude code
+  - subagents
+  - research workflow

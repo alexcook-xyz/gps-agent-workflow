@@ -1,0 +1,22 @@
+name: Bug report
+description: An agent did the wrong thing, or an instruction is unclear.
+labels: [bug]
+body:
+  - type: input
+    id: agent
+    attributes:
+      label: Agent
+      placeholder: e.g. evidence-analyst
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what should have happened
+      description: Do not paste living people's details, DNA match data, or credentials.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to reproduce
